@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FitTrack Pro</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+
+background:
+linear-gradient(
+135deg,
+#020617,
+#0f172a,
+#064e3b,
+#022c22
+);
+
+background-size:400% 400%;
+
+animation:bgMove 12s ease infinite;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.glow{
+position:absolute;
+width:500px;
+height:500px;
+background:#10b981;
+filter:blur(180px);
+opacity:.18;
+border-radius:50%;
+}
+
+.glow.one{
+top:-150px;
+left:-100px;
+}
+
+.glow.two{
+bottom:-150px;
+right:-100px;
+}
+
+.card{
+width:430px;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,.15);
+
+border-radius:30px;
+
+padding:45px;
+
+box-shadow:
+0 20px 50px rgba(0,0,0,.4);
+
+position:relative;
+z-index:10;
+}
+
+.logo{
+text-align:center;
+font-size:65px;
+margin-bottom:10px;
+}
+
+.title{
+text-align:center;
+font-size:38px;
+font-weight:800;
+color:white;
+}
+
+.subtitle{
+text-align:center;
+color:#cbd5e1;
+margin-top:8px;
+margin-bottom:35px;
+}
+
+.input-group{
+margin-bottom:18px;
+}
+
+label{
+display:block;
+color:white;
+margin-bottom:8px;
+font-weight:500;
+}
+
+input{
+width:100%;
+padding:15px;
+
+border:none;
+
+border-radius:14px;
+
+background:rgba(255,255,255,.12);
+
+color:white;
+
+font-size:15px;
+}
+
+input::placeholder{
+color:#cbd5e1;
+}
+
+input:focus{
+outline:none;
+box-shadow:0 0 0 3px rgba(16,185,129,.4);
+}
+
+button{
+width:100%;
+
+padding:15px;
+
+margin-top:10px;
+
+border:none;
+
+border-radius:14px;
+
+background:#10b981;
+
+color:white;
+
+font-size:16px;
+
+font-weight:700;
+
+cursor:pointer;
+
+transition:.3s;
+}
+
+button:hover{
+transform:translateY(-3px);
+box-shadow:0 15px 30px rgba(16,185,129,.35);
+}
+
+.demo{
+margin-top:25px;
+
+padding:15px;
+
+border-radius:14px;
+
+background:rgba(255,255,255,.08);
+
+color:#e2e8f0;
+
+font-size:14px;
+
+text-align:center;
+}
+
+.footer{
+text-align:center;
+margin-top:25px;
+color:#94a3b8;
+font-size:13px;
+}
+
+.flash{
+background:#dc2626;
+color:white;
+padding:12px;
+border-radius:10px;
+margin-bottom:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<div class="card">
+
+<div class="logo">🏃‍♂️</div>
+
+<h1 class="title">FitTrack</h1>
+
+<p class="subtitle">
+Track Your Grind. Build Your Discipline.
+</p>
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+{% for message in messages %}
+<div class="flash">
+{{ message }}
+</div>
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+<form method="POST">
+
+<div class="input-group">
+<label>Username</label>
+<input
+type="text"
+name="username"
+placeholder="Masukkan username"
+required>
+</div>
+
+<div class="input-group">
+<label>Password</label>
+<input
+type="password"
+name="password"
+placeholder="Masukkan password"
+required>
+</div>
+
+<button type="submit">
+🚀 Masuk ke Dashboard
+</button>
+
+</form>
+
+<div class="demo">
+<b>Demo Admin</b><br>
+admin / admin123
+</div>
+
+<div class="footer">
+FitTrack © 2026
+</div>
+
+</div>
+
+</body>
+</html>

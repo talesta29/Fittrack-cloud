@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}FitTrack Cloud{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <div class="topbar">
+    <a href="{{ url_for('index') }}" class="brand">
+      <span class="dot"></span> FitTrack Cloud
+    </a>
+    <a href="{{ url_for('add') }}" class="btn btn-primary">+ Catat Aktivitas</a>
+  </div>
+
+  {% block content %}{% endblock %}
+
+  <div class="footer">FitTrack Cloud &mdash; catatan latihan sederhana</div>
+
+</body>
+</html>
